@@ -119,6 +119,7 @@ rc-update add elogind-openrc default
 rc-update add greetd-openrc default
 rc-update add local default
 rc-update add mountbinds default
+rc-update add afhs default
 rc-update add netmount default
 rc-update add network-manager-openrc default
 rc-update add plymouth-openrc default

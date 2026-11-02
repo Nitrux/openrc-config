@@ -1,3 +1,9 @@
+openrc-config (1.2.7)  nitrux; urgency=high
+
+  * Add afhs to the default runlevel.
+
+ -- Uri Herrera <uri_herrera@nxos.org>  Mon, 02 Nov 2026 16:22:16 -0600
+
 openrc-config (1.2.6)  nitrux; urgency=high
 
   * Restrict graphical-session environment propagation to stable variables and exclude transient activation tokens.
