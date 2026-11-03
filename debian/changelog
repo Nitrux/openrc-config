@@ -1,3 +1,10 @@
+openrc-config (1.2.8)  nitrux; urgency=high
+
+  * Remove the network dependency from bootmisc and disable delayed graphical login.
+  * Move non-graphical services to the asynchronous runlevel.
+
+ -- Uri Herrera <uri_herrera@nxos.org>  Tue, 03 Nov 2026 00:00:00 -0600
+
 openrc-config (1.2.7)  nitrux; urgency=high
 
   * Add afhs to the default runlevel.

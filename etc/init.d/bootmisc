@@ -3,18 +3,15 @@
 description="Miscellaneous cleanup and setup during boot"
 
 depend() {
-	need net
 	use udev
 }
 
 start() {
 	ebegin "Performing miscellaneous boot-time tasks"
 
-	case "${DELAYLOGIN}" in
-		Y*|y*)
-			echo "System bootup in progress - please wait" > /run/nologin
-			;;
-	esac
+	if yesno "${rc_delaylogin}"; then
+		echo "System bootup in progress - please wait" > /run/nologin
+	fi
 
 	rm -f /tmp/.clean /run/.clean /run/lock/.clean
 	rm -f /tmp/.tmpfs /run/.tmpfs /run/lock/.tmpfs

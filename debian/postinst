@@ -37,8 +37,8 @@ rc_halt_action="poweroff"
 # Set to "YES" (default) to shut down network interfaces before halting.
 rc_down_interfaces="YES"
 
-# Set to "YES" to create /run/nologin at boot to delay user logins.
-rc_delaylogin="YES"
+# Keep graphical login available as soon as the display manager is ready.
+rc_delaylogin="NO"
 
 # Set to "YES" to force fsck to run even if the filesystem seems clean.
 # rc_force_fsck="NO"
@@ -112,25 +112,25 @@ rc-update add amd-x3d-vcache-optimizer boot
 # ## Main Services (default)                                                                                                                       #
 # -- These are the standard, user-facing services that run in a normal multi-user session.                                                         #
 # -------------------------------------------------------------------------------------------------------------------------------------------------#
-rc-update add acpi-support-openrc default
-rc-update add acpid-openrc default
+rc-update add acpi-support-openrc async
+rc-update add acpid-openrc async
 rc-update add dbus-openrc default
 rc-update add elogind-openrc default
 rc-update add greetd-openrc default
 rc-update add local default
 rc-update add mountbinds default
 rc-update add afhs default
-rc-update add netmount default
-rc-update add network-manager-openrc default
+rc-update add netmount async
+rc-update add network-manager-openrc async
 rc-update add plymouth-openrc default
-rc-update add uuid default
+rc-update add uuid async
 rc-update add console-setup-openrc default
 rc-update add keyboard-setup-openrc default
 rc-update add gpu-vendor-check default
 rc-update add firewalld-openrc default
-rc-update add dnscrypt-proxy default
-rc-update add scx-dynamic-scheduler default
-rc-update add dmemcg-booster default
+rc-update add dnscrypt-proxy async
+rc-update add scx-dynamic-scheduler async
+rc-update add dmemcg-booster async
 
 
 # ------------------------------------------------------------------------------------------------------------------------------------------------#
@@ -146,13 +146,13 @@ rc-update add usbmuxd async
 rc-update add rngd-openrc async
 rc-update add ananicy-cpp async
 rc-update add eudev-rules-refresh async
-rc-update add debugfs default
-rc-update add ntpsec-openrc default
-rc-update add nohang-openrc default
-rc-update add power-profiles-daemon default
-rc-update add powertop default
-rc-update add sudo-openrc default
-rc-update add rtkit-openrc default
+rc-update add debugfs async
+rc-update add ntpsec-openrc async
+rc-update add nohang-openrc async
+rc-update add power-profiles-daemon async
+rc-update add powertop async
+rc-update add sudo-openrc async
+rc-update add rtkit-openrc async
 
 
 # --------------------------------------------------------------------------------------------------------------------------------------------------#
