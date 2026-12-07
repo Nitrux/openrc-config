@@ -25,7 +25,7 @@ _handle_fsck_failure() {
 	if [ "${action}" = "sulogin" ]; then
 		ewarn "A maintenance shell will now be started."
 		ewarn "After maintenance, press CONTROL-D to terminate the shell and restart the system."
-		if ! sulogin "$(get_boot_tty)"; then
+		if ! sulogin /dev/console; then
 			eerror "Maintenance shell failed. Restarting in 5 seconds."
 			sleep 5
 		fi
@@ -39,7 +39,7 @@ _handle_fsck_failure() {
 
 start() {
 	if yesno "${rc_sulogin}"; then
-		sulogin -t 30 "$(get_boot_tty)"
+		sulogin -t 30 /dev/console
 	fi
 
 	local rootcheck=true

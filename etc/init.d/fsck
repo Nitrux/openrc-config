@@ -5,6 +5,11 @@ FSCK_LOGFILE="/var/log/fsck/checkfs"
 
 depend() {
 	need root
+	use udev
+	config /etc/crypttab
+	if grep -qs '^[[:space:]]*[^#[:space:]]' /etc/crypttab; then
+		need crypttab
+	fi
 	before localmount
 	# Non-root F2FS checks can exceed OpenRC's default dependency wait window.
 	keyword -timeout
@@ -16,7 +21,7 @@ _handle_failed_fsck() {
 	ewarn "A maintenance shell will now be started."
 	ewarn "Press Control-D to terminate this shell and resume system boot."
 
-	if ! sulogin "$(get_boot_tty)"; then
+	if ! sulogin /dev/console; then
 		eerror "Attempt to start maintenance shell failed."
 		eerror "Continuing with system boot in 5 seconds."
 		sleep 5
@@ -52,12 +57,26 @@ start() {
 
 	rm -f /fastboot /forcefsck 2>/dev/null
 
-	if [ "${FSCKCODE}" -ge 32 ]; then
-		ewarn "File system check was interrupted by user (code ${FSCKCODE})"
-		eend 1
-	elif [ "${FSCKCODE}" -gt 1 ]; then
-		eend 1 "Uncorrected errors found (code ${FSCKCODE})"
-		_handle_failed_fsck
+	if [ "${FSCKCODE}" -gt 1 ]; then
+		local reason
+		if [ "$((FSCKCODE & 128))" -ne 0 ]; then
+			reason="Shared-library error"
+		elif [ "$((FSCKCODE & 16))" -ne 0 ]; then
+			reason="Usage or syntax error"
+		elif [ "$((FSCKCODE & 8))" -ne 0 ]; then
+			reason="Operational error"
+		elif [ "$((FSCKCODE & 4))" -ne 0 ]; then
+			reason="Uncorrected errors found"
+		elif [ "$((FSCKCODE & 32))" -ne 0 ]; then
+			reason="File system check was interrupted by user"
+		else
+			reason="A reboot is required"
+		fi
+		eend 1 "${reason} (code ${FSCKCODE})"
+		if [ "$((FSCKCODE & ~33))" -ne 0 ]; then
+			_handle_failed_fsck
+		fi
+		return 1
 	else
 		eend 0
 	fi

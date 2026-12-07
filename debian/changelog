@@ -1,3 +1,19 @@
+openrc-config (1.2.10)  nitrux; urgency=high
+
+  * Return failure after failed non-root filesystem checks.
+  * Interpret filesystem-check exit status bits and report operational errors correctly.
+  * Use /dev/console for root filesystem recovery and optional maintenance login.
+
+ -- Uri Herrera <uri_herrera@nxos.org>  Mon, 07 Dec 2026 13:48:22 -0600
+
+openrc-config (1.2.9)  nitrux; urgency=high
+
+  * Require crypttab activation before checking encrypted filesystems across runlevels.
+  * Wait for udev before non-root filesystem checks.
+  * Use /dev/console for the filesystem-check maintenance shell.
+
+ -- Uri Herrera <uri_herrera@nxos.org>  Mon, 07 Dec 2026 13:33:30 -0600
+
 openrc-config (1.2.8)  nitrux; urgency=high
 
   * Remove the network dependency from bootmisc and disable delayed graphical login.
