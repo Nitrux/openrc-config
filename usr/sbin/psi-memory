@@ -1,0 +1,51 @@
+#!/bin/sh
+
+# SPDX-License-Identifier: BSD-3-Clause
+# Copyright 2026 <Nitrux Latinoamericana S.C. <hello@nxos.org>>
+
+# -- Log state changes only. Leave OOM handling to nohang.
+
+export LC_ALL=C
+previous=normal
+critical_pending=no
+while [ -r /proc/pressure/memory ]; do
+	sample=$(awk -F '[ =]+' '
+		$1 == "some" { some = $3 }
+		$1 == "full" { full = $3 }
+		END {
+			if (some == "" || full == "") exit 1
+			level = "normal"
+			if (some + 0 > 10) level = "elevated"
+			if (some + 0 > 25) level = "high"
+			if (full + 0 > 5) level = "severe"
+			if (full + 0 > 10) level = "critical"
+			print level, "avg10 some=" some "% full=" full "%"
+		}
+	' /proc/pressure/memory) || exit 1
+
+	level=${sample%% *}
+
+	# -- Require two consecutive samples above 10% full pressure.
+
+	if [ "$level" = critical ]; then
+		if [ "$critical_pending" = no ]; then
+			level=severe
+			sample="severe ${sample#* }"
+		fi
+		critical_pending=yes
+	else
+		critical_pending=no
+	fi
+
+	if [ "$level" != "$previous" ]; then
+		logger -t psi-memory -- "$sample"
+		case "$level" in
+			high|severe|critical)
+				ps -eo pid=,rss=,comm= --sort=-rss | head -n 5 |
+					logger -t psi-memory
+				;;
+		esac
+		previous=$level
+	fi
+	sleep 10
+done

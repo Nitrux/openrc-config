@@ -4,6 +4,7 @@ description="Configures kernel parameters from sysctl.conf"
 
 depend() {
 	need procfs sysfs
+	after modules
 }
 
 start() {

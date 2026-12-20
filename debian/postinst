@@ -149,6 +149,7 @@ rc-update add eudev-rules-refresh async
 rc-update add debugfs async
 rc-update add ntpsec-openrc async
 rc-update add nohang-openrc async
+rc-update add psi-memory async
 rc-update add power-profiles-daemon async
 rc-update add powertop async
 rc-update add sudo-openrc async

@@ -1,0 +1,17 @@
+#!/sbin/openrc-run
+
+description="Log memory pressure changes using PSI"
+command="/usr/sbin/psi-memory"
+supervisor=supervise-daemon
+
+depend() {
+	need localmount
+	use logger
+}
+
+start_pre() {
+	if [ ! -r /proc/pressure/memory ]; then
+		ewarn "Memory PSI is unavailable"
+		return 1
+	fi
+}
