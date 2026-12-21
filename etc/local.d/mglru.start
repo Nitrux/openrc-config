@@ -1,0 +1,6 @@
+#!/bin/sh
+
+# Protect the most recent second of the working set from eviction.
+if [ -w /sys/kernel/mm/lru_gen/min_ttl_ms ]; then
+    echo 1000 > /sys/kernel/mm/lru_gen/min_ttl_ms
+fi
