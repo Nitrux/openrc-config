@@ -154,6 +154,9 @@ rc-update add power-profiles-daemon async
 rc-update add powertop async
 rc-update add sudo-openrc async
 rc-update add rtkit-openrc async
+if [ -x /etc/init.d/waydroid-openrc ]; then
+    rc-update add waydroid-openrc async
+fi
 
 
 # --------------------------------------------------------------------------------------------------------------------------------------------------#
