@@ -1,0 +1,13 @@
+#!/sbin/openrc-run
+
+description="Load the TUN/TAP kernel module"
+
+depend() {
+	need modules
+}
+
+start() {
+	ebegin "Loading the TUN/TAP kernel module"
+	modprobe tun
+	eend $?
+}

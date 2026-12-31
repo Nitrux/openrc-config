@@ -85,6 +85,7 @@ rc-update add modules sysinit
 rc-update add procfs sysinit
 rc-update add sysctl sysinit
 rc-update add sysfs sysinit
+rc-update add tun sysinit
 
 
 # -------------------------------------------------------------------------------------------------------------------------------------------------#
