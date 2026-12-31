@@ -1,0 +1,13 @@
+#!/sbin/openrc-run
+
+description="Make the root mount recursively shared for Distrobox"
+
+depend() {
+	need localmount
+}
+
+start() {
+	ebegin "Making the root mount recursively shared"
+	mount --make-rshared /
+	eend $?
+}
